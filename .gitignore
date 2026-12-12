@@ -1,0 +1,10 @@
+.env*
+*.log
+HANDOFF-*
+**/undefined/
+*.jsonl
+*.pem
+node_modules/
+*.key
+facts*.txt
+

@@ -1,0 +1,41 @@
+{
+  "name": "automode-fable",
+  "version": "0.3.0",
+  "description": "A Fable 5.2 rung on top of AutoMode: when AutoMode picks Opus at high effort or above, the request runs on Claude Fable 5.2.",
+  "author": { "name": "jwmvw5tmk2-oss", "url": "https://github.com/jwmvw5tmk2-oss" },
+  "repository": "https://github.com/jwmvw5tmk2-oss/claude-tawfeer-plus-public",
+  "license": "MIT",
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Fable layer: on",
+      "description": "Send AutoMode's heavy Opus requests to Fable.",
+      "default": true
+    },
+    "minEffort": {
+      "type": "string",
+      "title": "Fable layer: lowest Opus effort sent to Fable",
+      "description": "high (default) sends Opus at high, xhigh and max. xhigh or max keep more work on Opus.",
+      "default": "high",
+      "options": ["medium", "high", "xhigh", "max"]
+    },
+    "subagents": {
+      "type": "boolean",
+      "title": "Fable layer: subagents too",
+      "description": "Also send AutoMode's Opus subagents (architect, reviewer) at that effort to Fable.",
+      "default": true
+    },
+    "model": {
+      "type": "string",
+      "title": "Fable layer: model id",
+      "description": "The model to send heavy requests to.",
+      "default": "claude-fable-5-2"
+    },
+    "maxFailures": {
+      "type": "number",
+      "title": "Fable layer: failures before it turns off",
+      "description": "Requests in a row that Fable does not answer before the layer turns itself off for the session.",
+      "default": 2
+    }
+  }
+}
